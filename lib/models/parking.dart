@@ -1,5 +1,7 @@
 /* SEZIONE DEDICATA AI MODELLI */
 
+enum Occupazione { libero, quasiPieno, pieno }
+
 // Modello per rappresentare un parcheggio
 class Parcheggio {
   final int id;
@@ -51,4 +53,17 @@ class Parcheggio {
   bool get isBlu => tipo == 'blu';
   bool get isGiallo => tipo == 'giallo';
   bool get isPieno => isBlu && postiLiberi == 0;
+
+  // Unico punto in cui si decide "verde / arancione / rosso".
+  // Lo useranno badge, marker della mappa e card.
+  Occupazione get occupazione {
+    if (isGiallo) {
+      return stato == 'libero' ? Occupazione.libero : Occupazione.pieno;
+    }
+    final liberi = postiLiberi ?? 0;
+    final totali = postiTotali ?? 0;
+    if (liberi == 0) return Occupazione.pieno;
+    if (totali > 0 && liberi / totali <= 0.15) return Occupazione.quasiPieno;
+    return Occupazione.libero;
+  }
 }

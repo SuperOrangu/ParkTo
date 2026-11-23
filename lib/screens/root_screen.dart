@@ -2,12 +2,14 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import 'home_screen.dart';
-import 'map_screen.dart';
-import 'list_screen.dart';
+import '../models/parking.dart';
+import '../services/location_service.dart';
+import '../services/parking_service.dart';
 import 'favorites_screen.dart';
+import 'home_screen.dart';
+import 'list_screen.dart';
+import 'map_screen.dart';
 
-// Classe principale che gestisce la navigazione tra le schermate
 class RootScreen extends StatefulWidget {
   const RootScreen({super.key});
 
@@ -16,21 +18,64 @@ class RootScreen extends StatefulWidget {
 }
 
 class _RootScreenState extends State<RootScreen> {
+  final ParkingService _service = ParkingService();
+  late Future<(List<Parcheggio>, Posizione)> _dati;
   int _indiceCorrente = 0;
 
-  // Lista delle schermate disponibili nell'app
-  final List<Widget> _schermate = [
-    HomeScreen(),
-    const MapScreen(),
-    const ListScreen(),
-    const FavoritesScreen(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _dati = _carica();
+  }
 
-  // Metodo per aggiornare l'indice corrente della schermata
+  // Le due operazioni partono insieme; il risultato è una coppia (record)
+  Future<(List<Parcheggio>, Posizione)> _carica() =>
+      (_service.getParcheggi(), LocationService.posizione()).wait;
+
+  void _ricarica() => setState(() => _dati = _carica());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(index: _indiceCorrente, children: _schermate),
+      body: FutureBuilder<(List<Parcheggio>, Posizione)>(
+        future: _dati,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          if (snapshot.hasError) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Impossibile caricare i parcheggi'),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: 160,
+                    child: ElevatedButton(
+                      onPressed: _ricarica,
+                      child: const Text('Riprova'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          final (parcheggi, posizione) = snapshot.data!;
+
+          return IndexedStack(
+            index: _indiceCorrente,
+            children: [
+              HomeScreen(parcheggi: parcheggi, posizione: posizione, onVediTutti: () => setState(() => _indiceCorrente = 2)),
+              MapScreen(parcheggi: parcheggi, posizione: posizione),
+              ListScreen(parcheggi: parcheggi, posizione: posizione),
+              const FavoritesScreen(),
+            ],
+          );
+        },
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _indiceCorrente,
         onDestinationSelected: (int nuovoIndice) {

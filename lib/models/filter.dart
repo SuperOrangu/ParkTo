@@ -1,0 +1,1 @@
+enum Filtro { tutti, blu, gialli }

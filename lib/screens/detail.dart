@@ -1,4 +1,4 @@
-/* SEZIONE DETTAGLIO */
+/* SEZIONE DEDICATA AL DETTAGLIO */
 
 import 'package:material_ui/material_ui.dart';
 
@@ -6,15 +6,23 @@ import '../models/parking.dart';
 import 'blue_detail_screen.dart';
 import 'yellow_detail_screen.dart';
 
-void apriDettaglio(BuildContext context, Parcheggio parcheggio) {
-  final bool eGiallo = parcheggio.tipo == 'giallo';
-
+void apriDettaglio(
+  BuildContext context,
+  Parcheggio parcheggio, {
+  double? distanzaMetri,
+}) {
   Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (context) => eGiallo
-          ? YellowDetailScreen(parcheggio: parcheggio)
-          : BlueDetailScreen(parcheggio: parcheggio),
+      builder: (context) => parcheggio.isGiallo
+          ? YellowDetailScreen(
+              parcheggio: parcheggio,
+              distanzaMetri: distanzaMetri,
+            )
+          : BlueDetailScreen(
+              parcheggio: parcheggio,
+              distanzaMetri: distanzaMetri,
+            ),
     ),
   );
 }

@@ -1,92 +1,131 @@
+/* SEZIONE HOME */
+
 import 'package:material_ui/material_ui.dart';
+
+import '../models/filter.dart';
 import '../models/parking.dart';
-import '../services/parking_service.dart';
+import '../services/location_service.dart';
+import '../services/parking_utils.dart';
+import '../theme/app_text_styles.dart';
+import '../widgets/filter_chips.dart';
+import '../widgets/nearest_card.dart';
+import '../widgets/parking_card.dart';
 import 'detail.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final List<Parcheggio> parcheggi;
+  final Posizione posizione;
+  final VoidCallback onVediTutti;
+
+  const HomeScreen({
+    super.key,
+    required this.parcheggi,
+    required this.posizione,
+    required this.onVediTutti,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final ParkingService _service = ParkingService();
-  late Future<List<Parcheggio>> _futureParcheggi;
-
-  @override
-  void initState() {
-    super.initState();
-    _futureParcheggi = _service.getParcheggi();
-  }
-
-  void _ricarica() {
-    setState(() {
-      _futureParcheggi = _service.getParcheggi();
-    });
-  }
+  Filtro _filtro = Filtro.tutti;
+  String _ricerca = '';
 
   @override
   Widget build(BuildContext context) {
+    final pos = widget.posizione;
+
+    final lista = filtraEOrdina(
+      widget.parcheggi,
+      filtro: _filtro,
+      posizione: pos,
+      ricerca: _ricerca,
+    );
+    final piuVicino = lista.isEmpty ? null : lista.first;
+    final altri = lista.skip(1).take(3).toList();
+
     return Scaffold(
-      appBar: AppBar(title: const Text('ParkTo')),
-      body: FutureBuilder<List<Parcheggio>>(
-        future: _futureParcheggi,
-        builder: (context, snapshot) {
-          // 1. Caricamento
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          // 2. Errore + Riprova
-          if (snapshot.hasError) {
-            return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('Impossibile caricare i parcheggi'),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: _ricarica,
-                    child: const Text('Riprova'),
-                  ),
-                ],
+      body: SafeArea(
+        child: ScrollConfiguration(
+          behavior: ScrollConfiguration.of(context).copyWith(
+            overscroll: false,
+          ),
+          child: ListView(
+            physics: const ClampingScrollPhysics(),
+            padding: const EdgeInsets.all(16),
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            children: [
+              Text('Dove parcheggi oggi?', style: AppTextStyles.titleHome),
+              const SizedBox(height: 4),
+              Text(
+                'Trova un posto libero vicino a te',
+                style: AppTextStyles.bodyMuted,
               ),
-            );
-          }
-
-          // 3. Nessun risultato
-          final parcheggi = snapshot.data ?? [];
-          if (parcheggi.isEmpty) {
-            return const Center(child: Text('Nessun parcheggio trovato'));
-          }
-
-          // 4. Elenco
-          return ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: parcheggi.length,
-              itemBuilder: (context, index) {
-                final p = parcheggi[index];
-                return Card(
-                    color: Colors.white,
-                    elevation: 0,
-                    margin: const EdgeInsets.only(bottom: 12),
-                    clipBehavior: Clip.antiAlias,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        side: BorderSide(color: Colors.grey.shade300),
-                    ),
-                child: ListTile(
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    title: Text(p.nome),
-                    subtitle: Text(p.via),
-                    onTap: () => apriDettaglio(context, p),
+              const SizedBox(height: 16),
+          
+              // Barra "Cerca un indirizzo": filtro semplice su nome e via
+              TextField(
+                onChanged: (testo) => setState(() => _ricerca = testo),
+                decoration: const InputDecoration(
+                  hintText: 'Cerca un indirizzo',
+                  prefixIcon: Icon(Icons.search),
                 ),
-                );
-              },
-          );
-        },
+              ),
+              const SizedBox(height: 12),
+              FilterChips(
+                selezionato: _filtro,
+                onChanged: (f) => setState(() => _filtro = f),
+              ),
+              const SizedBox(height: 20),
+          
+              if (piuVicino == null)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 40),
+                  child: Center(child: Text('Nessun risultato')),
+                )
+              else ...[
+                NearestCard(
+                  etichetta: 'PIÙ VICINO A TE',
+                  parcheggio: piuVicino,
+                  distanzaMetri: distanzaMetri(pos, piuVicino),
+                  onTap: () => apriDettaglio(
+                    context,
+                    piuVicino,
+                    distanzaMetri: distanzaMetri(pos, piuVicino),
+                  ),
+                ),
+          
+                if (altri.isNotEmpty) ...[
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      Text('Vicino a te', style: AppTextStyles.section),
+                      const Spacer(),
+                      TextButton(
+                        onPressed: widget.onVediTutti,
+                        child: const Text('Vedi tutti'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  for (final p in altri) ...[
+                    ParkingCard(
+                      parcheggio: p,
+                      distanzaMetri: distanzaMetri(pos, p),
+                      onTap: () => apriDettaglio(
+                        context,
+                        p,
+                        distanzaMetri: distanzaMetri(pos, p),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                ],
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
