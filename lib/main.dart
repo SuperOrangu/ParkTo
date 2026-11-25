@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/root_screen.dart';
+import 'services/favorites_service.dart';
 import 'theme/app_theme.dart';
 
-void main() => runApp(const ParkToApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await FavoritesService.instance.init();
+  runApp(const ParkToApp());
+}
 
 class ParkToApp extends StatelessWidget {
   const ParkToApp({super.key});

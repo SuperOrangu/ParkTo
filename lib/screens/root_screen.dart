@@ -68,10 +68,14 @@ class _RootScreenState extends State<RootScreen> {
           return IndexedStack(
             index: _indiceCorrente,
             children: [
-              HomeScreen(parcheggi: parcheggi, posizione: posizione, onVediTutti: () => setState(() => _indiceCorrente = 2)),
+              HomeScreen(
+                parcheggi: parcheggi,
+                posizione: posizione,
+                onVediTutti: () => setState(() => _indiceCorrente = 2),
+              ),
               MapScreen(parcheggi: parcheggi, posizione: posizione),
               ListScreen(parcheggi: parcheggi, posizione: posizione),
-              const FavoritesScreen(),
+              FavoritesScreen(parcheggi: parcheggi, posizione: posizione),
             ],
           );
         },
