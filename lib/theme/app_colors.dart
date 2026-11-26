@@ -23,4 +23,13 @@ class AppColors {
 
   static const Color map  = Color(0xFFE2E8F0);
   static const Color park = Color(0xFFCDE6D3);
+
+  // Tema scuro
+  static const Color primaryDark     = Color(0xFF60A5FA); // blu più chiaro, leggibile sul nero
+  static const Color primarySoftDark = Color(0xFF1E3A8A);
+  static const Color bgDark          = Color(0xFF0B1220);
+  static const Color surfaceDark     = Color(0xFF131C2E);
+  static const Color inkDark         = Color(0xFFE2E8F0);
+  static const Color mutedDark       = Color(0xFF94A3B8);
+  static const Color borderDark      = Color(0xFF2A3A55);
 }

@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/parking.dart';
 import '../services/parking_utils.dart';
-import '../theme/app_colors.dart';
 import '../widgets/detail_actions.dart';
 import '../widgets/detail_header.dart';
 import '../widgets/info_row.dart';
@@ -48,16 +47,16 @@ class BlueDetailScreen extends StatelessWidget {
                               valore:
                                   '${p.postiLiberi ?? 0} liberi su ${p.postiTotali ?? 0}',
                             ),
-                            const Divider(height: 1, color: AppColors.border),
+                            const Divider(height: 1),
                             InfoRow(
                               label: 'Tariffa',
                               valore: p.tariffa == null
                                   ? '-'
                                   : '${formatEuro(p.tariffa!)} all’ora',
                             ),
-                            const Divider(height: 1, color: AppColors.border),
+                            const Divider(height: 1),
                             InfoRow(label: 'Orari', valore: p.orari),
-                            const Divider(height: 1, color: AppColors.border),
+                            const Divider(height: 1),
                             const InfoRow(
                               label: 'Tipo',
                               valore: 'Strisce blu e garage',

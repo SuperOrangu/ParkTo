@@ -136,6 +136,23 @@ class _MapScreenState extends State<MapScreen> {
                 ),
               ),
             ),
+
+          // Ricerca senza risultati: avviso in basso
+          if (visibili.isEmpty)
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 16,
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    'Nessun risultato trovato per "$_ricerca"',
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

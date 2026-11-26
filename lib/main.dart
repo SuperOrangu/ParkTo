@@ -19,6 +19,8 @@ class ParkToApp extends StatelessWidget {
       title: 'ParkTo',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system, // segue l'impostazione del telefono
       home: const RootScreen(),
     );
   }

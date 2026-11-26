@@ -9,6 +9,7 @@ import '../services/parking_utils.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/filter_chips.dart';
 import '../widgets/parking_card.dart';
+import '../widgets/empty_state.dart';
 import 'detail.dart';
 
 class ListScreen extends StatefulWidget {
@@ -48,7 +49,7 @@ class _ListScreenState extends State<ListScreen> {
                 children: [
                   Text('Parcheggi vicini', style: AppTextStyles.titleScreen),
                   const SizedBox(height: 4),
-                  Text('Ordinati per distanza', style: AppTextStyles.bodyMuted),
+                  Text('Ordinati per distanza', style: AppTextStyles.bodyMuted(context)),
                   const SizedBox(height: 16),
                   FilterChips(
                     selezionato: _filtro,
@@ -60,7 +61,10 @@ class _ListScreenState extends State<ListScreen> {
             const SizedBox(height: 12),
             Expanded(
               child: lista.isEmpty
-                  ? const Center(child: Text('Nessun risultato'))
+                  ? const EmptyState(
+                    icona: Icons.search_off, 
+                    titolo: "Nessun risultato",
+                    messaggio: "Nessun parcheggio per questo filtro.",)
                   : ListView.separated(
                       physics: const ClampingScrollPhysics(),
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),

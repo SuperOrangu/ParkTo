@@ -45,7 +45,7 @@ class DetailHeader extends StatelessWidget {
             children: [
               Text(parcheggio.nome, style: AppTextStyles.titleDetail),
               const SizedBox(height: 2),
-              Text(sottotitolo, style: AppTextStyles.bodyMuted),
+              Text(sottotitolo, style: AppTextStyles.bodyMuted(context)),
             ],
           ),
         ),

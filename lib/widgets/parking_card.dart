@@ -41,12 +41,12 @@ class ParkingCard extends StatelessWidget {
                   children: [
                     Text(parcheggio.nome, style: AppTextStyles.cardTitle),
                     const SizedBox(height: 3),
-                    Text(sottotitolo, style: AppTextStyles.cardSubtitle),
+                    Text(sottotitolo, style: AppTextStyles.cardSubtitle(context)),
                     if (parcheggio.isGiallo) ...[
                       const SizedBox(height: 2),
                       Text(
                         'Riservato · ${parcheggio.categoria ?? ''}',
-                        style: AppTextStyles.cardSubtitle,
+                        style: AppTextStyles.cardSubtitle(context),
                       ),
                     ],
                   ],
@@ -59,7 +59,7 @@ class ParkingCard extends StatelessWidget {
                   if (parcheggio.isBlu && parcheggio.tariffa != null) ...[
                     Text(
                       formatTariffa(parcheggio.tariffa!),
-                      style: AppTextStyles.cardSubtitle,
+                      style: AppTextStyles.cardSubtitle(context),
                     ),
                     const SizedBox(height: 6),
                   ],

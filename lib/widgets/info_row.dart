@@ -15,9 +15,9 @@ class InfoRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 14),
       child: Row(
         children: [
-          Text(label, style: AppTextStyles.bodyMuted),
+          Text(label, style: AppTextStyles.bodyMuted(context)),
           const Spacer(),
-          if (trailing != null) trailing!,
+          ?trailing,
           if (trailing != null && valore != null) const SizedBox(width: 8),
           if (valore != null)
             Text(

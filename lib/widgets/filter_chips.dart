@@ -2,7 +2,6 @@
 
 import 'package:material_ui/material_ui.dart';
 import '../models/filter.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 
 class FilterChips extends StatelessWidget {
@@ -32,7 +31,7 @@ class FilterChips extends StatelessWidget {
           selected: attivo,
           // Nel tema il testo è "ink"; sul chip blu selezionato serve bianco
           labelStyle: AppTextStyles.chip.copyWith(
-            color: attivo ? Colors.white : AppColors.ink,
+            color: attivo ? Colors.white : Theme.of(context).colorScheme.onSurface,
           ),
           onSelected: (_) => onChanged(f),
         );

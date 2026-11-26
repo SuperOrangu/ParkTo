@@ -13,45 +13,65 @@ class AppTheme {
   static const double radiusButton = 14;
   static const double radiusPill = 999;
 
-  // Tema chiaro
-  static ThemeData get light {
-    final scheme =
-        ColorScheme.fromSeed(
-          seedColor: AppColors.primary,
-          brightness: Brightness.light,
-        ).copyWith(
-          primary: AppColors.primary,
-          onPrimary: Colors.white,
-          primaryContainer: AppColors.primarySoft,
-          surface: AppColors.surface,
-          onSurface: AppColors.ink,
-          outline: AppColors.border,
-          error: AppColors.full,
-        );
+  static ThemeData get light => _build(Brightness.light);
+  static ThemeData get dark => _build(Brightness.dark);
 
-    // Tema scuro
+  // Un'unica funzione costruisce i due temi: cambiano solo i colori
+  static ThemeData _build(Brightness brightness) {
+    final scuro = brightness == Brightness.dark;
+
+    final primary = scuro ? AppColors.primaryDark : AppColors.primary;
+    final primarySoft =
+        scuro ? AppColors.primarySoftDark : AppColors.primarySoft;
+    final bg = scuro ? AppColors.bgDark : AppColors.bg;
+    final surface = scuro ? AppColors.surfaceDark : AppColors.surface;
+    final ink = scuro ? AppColors.inkDark : AppColors.ink;
+    final muted = scuro ? AppColors.mutedDark : AppColors.muted;
+    final border = scuro ? AppColors.borderDark : AppColors.border;
+
+    final scheme = ColorScheme.fromSeed(
+      seedColor: AppColors.primary,
+      brightness: brightness,
+    ).copyWith(
+      primary: primary,
+      onPrimary: scuro ? AppColors.bgDark : Colors.white,
+      primaryContainer: primarySoft,
+      surface: surface,
+      onSurface: ink,
+      onSurfaceVariant: muted,
+      outline: border,
+      error: AppColors.full,
+    );
+
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: AppColors.bg,
+      scaffoldBackgroundColor: bg,
 
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.bg,
-        foregroundColor: AppColors.ink,
+      // Colore base di tutti i testi
+      textTheme: ThemeData(brightness: brightness)
+          .textTheme
+          .apply(bodyColor: ink, displayColor: ink),
+
+      appBarTheme: AppBarTheme(
+        backgroundColor: bg,
+        foregroundColor: ink,
         elevation: 0,
       ),
 
+      dividerTheme: DividerThemeData(color: border),
+
       cardTheme: CardThemeData(
-        color: AppColors.surface,
+        color: surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusCard),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: border),
         ),
       ),
 
-      // Sezione "Portami lì"
+      // Sezione "Portami lì": blu pieno con testo bianco in entrambi i temi
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
@@ -67,10 +87,10 @@ class AppTheme {
       // Sezione "Aggiungi ai preferiti"
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primary,
+          foregroundColor: primary,
           minimumSize: const Size.fromHeight(52),
-          textStyle: AppTextStyles.button.copyWith(color: AppColors.primary),
-          side: const BorderSide(color: AppColors.primary),
+          textStyle: AppTextStyles.button.copyWith(color: primary),
+          side: BorderSide(color: primary),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(radiusButton),
           ),
@@ -79,9 +99,9 @@ class AppTheme {
 
       // Filtri "Tutti / Blu / Gialli"
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: surface,
         selectedColor: AppColors.primary,
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: border),
         labelStyle: AppTextStyles.chip,
         shape: const StadiumBorder(),
         showCheckmark: false,
@@ -90,33 +110,30 @@ class AppTheme {
       // Barra di ricerca "Cerca un indirizzo"
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
-        hintStyle: AppTextStyles.bodyMuted,
+        fillColor: surface,
+        hintStyle: AppTextStyles.body.copyWith(fontSize: 15, color: muted),
+        prefixIconColor: muted,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: border),
         ),
       ),
 
       // Tab bar: "Home / Mappa / Lista / Preferiti"
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
-        indicatorColor: AppColors.primarySoft,
+        backgroundColor: surface,
+        indicatorColor: primarySoft,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
-          return AppTextStyles.tab.copyWith(
-            color: selected ? AppColors.primary : AppColors.muted,
-          );
+          return AppTextStyles.tab.copyWith(color: selected ? primary : muted);
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
-          return IconThemeData(
-            color: selected ? AppColors.primary : AppColors.muted,
-          );
+          return IconThemeData(color: selected ? primary : muted);
         }),
       ),
     );

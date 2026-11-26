@@ -8,6 +8,7 @@ import '../services/location_service.dart';
 import '../services/parking_utils.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/parking_card.dart';
+import '../widgets/empty_state.dart';
 import 'detail.dart';
 
 class FavoritesScreen extends StatelessWidget {
@@ -47,8 +48,10 @@ class FavoritesScreen extends StatelessWidget {
                 ),
                 Expanded(
                   child: preferiti.isEmpty
-                      ? const Center(
-                          child: Text('Nessun parcheggio nei preferiti'),
+                      ? const EmptyState(
+                          icona: Icons.favorite_border,
+                          titolo: "Nessun preferito",
+                          messaggio: "Apri un parcheggio e tocca Aggiungi ai preferiti.",
                         )
                       : ListView.separated(
                           physics: const ClampingScrollPhysics(),

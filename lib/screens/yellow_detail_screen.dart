@@ -46,15 +46,15 @@ class YellowDetailScreen extends StatelessWidget {
                               label: 'Stato posto',
                               trailing: StatusBadge(parcheggio: p),
                             ),
-                            const Divider(height: 1, color: AppColors.border),
+                            const Divider(height: 1),
                             InfoRow(
                               label: 'Categoria',
                               valore: p.categoria ?? '-',
                             ),
-                            const Divider(height: 1, color: AppColors.border),
+                            const Divider(height: 1),
                             // Nel JSON la "validità" dei gialli è il campo orari
                             InfoRow(label: 'Validità', valore: p.orari),
-                            const Divider(height: 1, color: AppColors.border),
+                            const Divider(height: 1),
                             const InfoRow(
                               label: 'Tipo',
                               valore: 'Strisce gialle',

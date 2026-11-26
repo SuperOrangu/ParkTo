@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/parking.dart';
 import '../services/parking_utils.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import 'portami_li_button.dart';
 import 'status_badge.dart';
@@ -48,7 +47,7 @@ class NearestCard extends StatelessWidget {
               Text(
                 etichetta!,
                 style: AppTextStyles.tab.copyWith(
-                  color: AppColors.primary,
+                  color: Theme.of(context).colorScheme.primary,
                   letterSpacing: 0.8,
                 ),
               ),
@@ -63,7 +62,7 @@ class NearestCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 4),
-              Text(info, style: AppTextStyles.bodyMuted),
+              Text(info, style: AppTextStyles.bodyMuted(context)),
               const SizedBox(height: 14),
               PortamiLiButton(parcheggio: p),
             ],

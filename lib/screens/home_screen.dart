@@ -10,6 +10,7 @@ import '../theme/app_text_styles.dart';
 import '../widgets/filter_chips.dart';
 import '../widgets/nearest_card.dart';
 import '../widgets/parking_card.dart';
+import '../widgets/empty_state.dart';
 import 'detail.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -60,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 4),
               Text(
                 'Trova un posto libero vicino a te',
-                style: AppTextStyles.bodyMuted,
+                style: AppTextStyles.bodyMuted(context),
               ),
               const SizedBox(height: 16),
           
@@ -81,8 +82,11 @@ class _HomeScreenState extends State<HomeScreen> {
           
               if (piuVicino == null)
                 const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 40),
-                  child: Center(child: Text('Nessun risultato')),
+                  padding: EdgeInsets.only(top: 40),
+                  child: EmptyState(
+                    icona: Icons.search_off, 
+                    titolo: "Nessun Risultato",
+                    messaggio: "Prova a cambiare filtro o a cercare un altro indirizzo."),
                 )
               else ...[
                 NearestCard(
