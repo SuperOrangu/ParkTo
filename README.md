@@ -1,17 +1,37 @@
-# park_to
+# ParkTo
 
-A new Flutter project.
+A Flutter app for finding free parking spots in Turin: it shows the
+nearest spots, a map, the details of each parking spot, and lets you
+save your favorites.
 
-## Getting Started
+## Idea
+ParkTo distinguishes two types of parking:
+- **Blue lines** (car parks and garages): occupancy (X free out of N), rate and opening hours.
+- **Yellow lines** (reserved spots): free/occupied status, category and validity.
 
-This project is a starting point for a Flutter application.
+From the Home screen you can find the nearest parking spot, from the Map you can tap the
+markers, and from the List you can filter by type, with parking spots sorted by distance. The "Portami lì" ("Take me there") button opens Google Maps with directions.
 
-A few resources to get you started if this is your first Flutter project:
+## Screens
+Home · Map · List · Blue detail · Yellow detail · Favorites
+(navigation with a 4-tab NavigationBar + IndexedStack).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Endpoint used
+`GET https://raw.githubusercontent.com/SuperOrangu/ParkTo/refs/heads/main/data/parking.json`
+JSON hosted on GitHub (file `data/parking.json`, 5 sample parking spots in Turin).
+Handled states: loading (spinner), error and a "Riprova" ("Retry") button, 10 s timeout.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Technologies
+`http`, `flutter_map` + `latlong2` (OpenStreetMap, no API key needed),
+`geolocator`, `shared_preferences` (favorites saved locally),
+`url_launcher`. Automatic light/dark theme.
+
+## Getting started
+```
+flutter pub get
+flutter run
+```
+
+## Notes
+- The data is sample data (not real-time).
+- Tests: `flutter test` (2 widget tests).
